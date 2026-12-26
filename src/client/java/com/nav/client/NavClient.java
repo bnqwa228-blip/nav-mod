@@ -9,9 +9,8 @@ public class NavClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		NavRotTooltip.init();
 		NavParanoiaClient.init();
-
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			if (client.player != null) {
+		if (client.player != null) {
 				NavParanoiaClient.tick(client.player);
 
 				// Ambient particles

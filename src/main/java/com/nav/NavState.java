@@ -73,6 +73,18 @@ public class NavState {
     public static boolean isRottable(ItemStack stack) {
         return stack.getItem().isFood() || stack.isIn(ROTTABLE);
     }
+    /**
+     * Пишет CustomModelData (стадия гнили) для визуальных стадий модели,
+     * только при изменении — чтобы не спамить синхронизацией каждый тик.
+     */
+    public static void applyRotStage(ItemStack stack, int stage) {
+        NbtCompound nbt = stack.getNbt();
+        if (stage == 0 && (nbt == null || !nbt.contains("CustomModelData"))) return;
+        nbt = stack.getOrCreateNbt();
+        if (nbt.getInt("CustomModelData") != stage) {
+            nbt.putInt("CustomModelData", stage);
+        }
+    }
 
     private static int tickCounter = 0;
 
@@ -100,6 +112,7 @@ public class NavState {
                                 if (nbt.getInt("nav_rot") != newRot) {
                                     nbt.putInt("nav_rot", newRot);
                                 }
+                                applyRotStage(stack, newRot);
                             }
                         }
                     }
@@ -171,7 +184,9 @@ public class NavState {
                     if (!inv.isEmpty() && isRottable(inv) && rotStage(inv, time) > 0) {
                         NbtCompound nbt = inv.getOrCreateNbt();
                         nbt.putLong("nav_born", nbt.getLong("nav_born") + 6000);
-                        nbt.putInt("nav_rot", rotStage(inv, time));
+                        int stage = rotStage(inv, time);
+                        nbt.putInt("nav_rot", stage);
+                        applyRotStage(inv, stage);
                         if (!sp.getAbilities().creativeMode) stack.decrement(1);
                         world.playSound(null, sp.getBlockPos(), SoundEvents.ITEM_CHORUS_FRUIT_TELEPORT, SoundCategory.PLAYERS, 0.6f, 1.2f);
                         return TypedActionResult.success(stack);

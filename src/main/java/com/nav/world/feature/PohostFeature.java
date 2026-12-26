@@ -40,9 +40,8 @@ public class PohostFeature extends Feature<DefaultFeatureConfig> {
         // Площадка 7x7: булыжник и замшелый булыжник на уровне земли (origin.y - 1).
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
-                boolean mossy = random.nextInt(3) > 0; // ~2/3 замшелого
                 pos.set(origin.getX() + dx, origin.getY() - 1, origin.getZ() + dz);
-                world.setBlockState(pos, (mossy ? Blocks.MOSSY_COBBLESTONE : Blocks.COBBLESTONE).getDefaultState(), Block.NOTIFY_LISTENERS);
+                world.setBlockState(pos, NavBlocks.NAV_MOSSY_STONE.getDefaultState(), Block.NOTIFY_LISTENERS);
                 // Убираем траву и прочие растения на площадке.
                 pos.set(origin.getX() + dx, origin.getY(), origin.getZ() + dz);
                 if (!world.getBlockState(pos).isAir()) {

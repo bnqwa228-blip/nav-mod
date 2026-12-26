@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/wheat_seeds"
+  },
+  "overrides": [
+    { "predicate": { "custom_model_data": 1 }, "model": "nav:item/wheat_seeds_stale" },
+    { "predicate": { "custom_model_data": 2 }, "model": "nav:item/wheat_seeds_rotten" }
+  ]
+}

@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 
 import com.nav.NavBreeding;
 import com.nav.world.NavFeatures;
+import com.nav.world.NavGloom;
 import com.nav.world.NavOres;
 import com.nav.world.NavSpawns;
 import net.minecraft.util.Identifier;
@@ -30,6 +31,7 @@ public class Nav implements ModInitializer {
 		NavBlocks.init();
 		NavState.init();
 		NavFeatures.init();
+		NavGloom.init();
 		NavOres.init();
 		NavSpawns.init();
 		NavBreeding.init();

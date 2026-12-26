@@ -24,6 +24,11 @@ public class NavBlocks {
     
     public static final Block SPORE_IDOL = register("spore_idol", 
         new SporeIdolBlock(FabricBlockSettings.copyOf(Blocks.STONE_BRICKS)));
+    public static final Block NAV_MOSSY_STONE = register("nav_mossy_stone", 
+        new Block(FabricBlockSettings.copyOf(Blocks.MOSSY_COBBLESTONE)));
+    
+    public static final Block NAV_ROTTEN_WOOD = register("nav_rotten_wood", 
+        new Block(FabricBlockSettings.copyOf(Blocks.SPRUCE_PLANKS)));
 
     private static Block register(String name, Block block) {
         Registry.register(Registries.BLOCK, Nav.id(name), block);

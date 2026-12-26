@@ -24,7 +24,7 @@ loom {
 	runs {
 		client {
 			// Ограничиваем heap, чтобы нативные аллокации (чанки) не упирались в потолок.
-			vmArgs "-Xms1G", "-Xmx4G"
+			vmArgs "-Xms512M", "-Xmx2G"
 		}
 	}
 }

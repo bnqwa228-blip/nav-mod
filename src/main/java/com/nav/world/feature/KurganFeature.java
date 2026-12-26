@@ -112,7 +112,7 @@ public class KurganFeature extends Feature<DefaultFeatureConfig> {
                     if (rel == h - 1) {
                         block = rimRing
                                 ? Blocks.GRASS_BLOCK.getDefaultState()
-                                : (random.nextBoolean() ? Blocks.MOSSY_COBBLESTONE : Blocks.STONE).getDefaultState();
+                                : NavBlocks.NAV_MOSSY_STONE.getDefaultState();
                     } else if (rel < 1) {
                         block = Blocks.STONE.getDefaultState(); // врезка + низ купола
                     } else {
@@ -178,12 +178,10 @@ public class KurganFeature extends Feature<DefaultFeatureConfig> {
             if (!world.getBlockState(m).isAir()) {
                 continue;
             }
-            world.setBlockState(m, random.nextBoolean()
-                    ? Blocks.MOSSY_COBBLESTONE.getDefaultState()
-                    : Blocks.COBBLESTONE.getDefaultState(), Block.NOTIFY_LISTENERS);
+            world.setBlockState(m, NavBlocks.NAV_MOSSY_STONE.getDefaultState(), Block.NOTIFY_LISTENERS);
             if (random.nextInt(2) == 0) {
                 m.set(origin.getX() + bx, base + 1, origin.getZ() + bz);
-                world.setBlockState(m, Blocks.MOSSY_COBBLESTONE.getDefaultState(), Block.NOTIFY_LISTENERS);
+                world.setBlockState(m, NavBlocks.NAV_MOSSY_STONE.getDefaultState(), Block.NOTIFY_LISTENERS);
             }
         }
 
@@ -325,14 +323,12 @@ public class KurganFeature extends Feature<DefaultFeatureConfig> {
             stackBase = topY;
         }
         m.set(origin.getX() + topX + shakeX, stackBase, origin.getZ() + topZ + shakeZ);
-        world.setBlockState(m, Blocks.MOSSY_COBBLESTONE.getDefaultState(), Block.NOTIFY_LISTENERS);
+        world.setBlockState(m, NavBlocks.NAV_MOSSY_STONE.getDefaultState(), Block.NOTIFY_LISTENERS);
         m.set(origin.getX() + topX + shakeX, stackBase + 1, origin.getZ() + topZ + shakeZ);
-        world.setBlockState(m, random.nextBoolean()
-                ? Blocks.STONE.getDefaultState()
-                : Blocks.COBBLESTONE.getDefaultState(), Block.NOTIFY_LISTENERS);
+        world.setBlockState(m, NavBlocks.NAV_MOSSY_STONE.getDefaultState(), Block.NOTIFY_LISTENERS);
         if (random.nextBoolean()) {
             m.set(origin.getX() + topX + shakeX, stackBase + 2, origin.getZ() + topZ + shakeZ);
-            world.setBlockState(m, Blocks.COBBLESTONE.getDefaultState(), Block.NOTIFY_LISTENERS);
+            world.setBlockState(m, NavBlocks.NAV_MOSSY_STONE.getDefaultState(), Block.NOTIFY_LISTENERS);
         }
 
         return true;

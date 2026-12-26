@@ -6,6 +6,8 @@
   "block.nav.shrine": "Капище",
   "block.nav.living_soil": "Живая земля",
   "block.nav.spore_idol": "Спорый идол",
+  "block.nav.nav_mossy_stone": "Мшистый навий камень",
+  "block.nav.nav_rotten_wood": "Гнилое дерево",
   "itemGroup.nav.nav_group": "Навь",
   "message.nav.too_rotten": "Слишком гнилое...",
   "message.nav.shrine_needs_salt": "Капище ждёт подношение...",
