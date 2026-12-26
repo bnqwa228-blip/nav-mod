@@ -64,8 +64,8 @@ public final class NavFeatures {
                 Registry.register(registry, KURGAN_PLACED.getValue(), new PlacedFeature(
                         RegistryEntry.of(kurganConfigured),
                         List.of(
-                                // 80 — заметная плотность курганов после обратной связи пользователя.
-                                RarityFilterPlacementModifier.of(80),
+                                // 100 — чуть реже после обратной связи: 80 было слишком часто.
+                                RarityFilterPlacementModifier.of(100),
                                 SquarePlacementModifier.of(),
                                 HeightmapPlacementModifier.of(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES),
                                 BiomePlacementModifier.of()
