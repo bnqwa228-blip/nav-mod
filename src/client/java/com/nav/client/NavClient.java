@@ -2,14 +2,19 @@ package com.nav.client;
 
 import net.fabricmc.api.ClientModInitializer;
 
+import com.nav.NavEntities;
+import com.nav.entity.NavSpiritEntity;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 
 public class NavClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		NavRotTooltip.init();
 		NavParanoiaClient.init();
+		EntityRendererRegistry.register(NavEntities.NAV_SPIRIT, NavSpiritRenderer::new);
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			NavAmbienceClient.tick(client);
 		if (client.player != null) {
 				NavParanoiaClient.tick(client.player);
 

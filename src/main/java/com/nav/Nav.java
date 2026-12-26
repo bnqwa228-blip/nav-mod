@@ -3,6 +3,7 @@ package com.nav;
 import net.fabricmc.api.ModInitializer;
 
 import com.nav.NavBreeding;
+import com.nav.NavEntities;
 import com.nav.world.NavFeatures;
 import com.nav.world.NavGloom;
 import com.nav.world.NavOres;
@@ -29,6 +30,7 @@ public class Nav implements ModInitializer {
 		LOGGER.info("Initializing Nav mod...");
 		NavItems.init();
 		NavBlocks.init();
+		NavEntities.init();
 		NavState.init();
 		NavFeatures.init();
 		NavGloom.init();

@@ -1,12 +1,14 @@
 package com.nav.world;
 
 import com.nav.Nav;
+import com.nav.NavEntities;
 import com.nav.world.feature.KurganFeature;
 import com.nav.world.feature.PohostFeature;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback;
+import net.minecraft.entity.SpawnGroup;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
@@ -54,6 +56,8 @@ public final class NavFeatures {
         // Курган после VEGETAL_DECORATION (TOP_LAYER_MODIFICATION), чтобы очистка деревьев в KurganFeature сработала после генерации деревьев.
         BiomeModifications.addFeature(TEMPERATE, GenerationStep.Feature.TOP_LAYER_MODIFICATION, KURGAN_PLACED);
         BiomeModifications.addFeature(TEMPERATE, GenerationStep.Feature.SURFACE_STRUCTURES, POHOST_PLACED);
+        // Навь-духи: редкий ночной монстр в тех же биомах (MONSTER = спавн только в темноте).
+        BiomeModifications.addSpawn(TEMPERATE, SpawnGroup.MONSTER, NavEntities.NAV_SPIRIT, 8, 1, 2);
     }
 
     private static void registerWorldgen(net.fabricmc.fabric.api.event.registry.DynamicRegistryView view) {

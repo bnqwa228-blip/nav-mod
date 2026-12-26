@@ -3,6 +3,7 @@ package com.nav.world.feature;
 import com.mojang.serialization.Codec;
 import com.nav.Nav;
 import com.nav.NavBlocks;
+import com.nav.NavItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -478,14 +479,27 @@ public class KurganFeature extends Feature<DefaultFeatureConfig> {
         if (!(entity instanceof Inventory inv)) {
             return;
         }
-        // Пустой или 1-2 расходника, ничего имбового.
-        int count = random.nextInt(3); // 0-2
+        // 1-3 слота: навь-расходники (соль/бинт/гниль), хлеб/факелы как наполнитель,
+        // редкий идол. Ничего имбового.
+        int count = 1 + random.nextInt(3); // 1-3
         for (int slot = 0; slot < count && slot < inv.size(); slot++) {
-            if (random.nextBoolean()) {
-                inv.setStack(slot, new ItemStack(Items.BREAD, 2 + random.nextInt(3))); // 2-4 хлеба
+            int roll = random.nextInt(10);
+            ItemStack stack;
+            if (roll < 3) {
+                stack = new ItemStack(NavItems.SALT, 1 + random.nextInt(2));
+            } else if (roll < 5) {
+                stack = new ItemStack(NavItems.BANDAGE, 1);
+            } else if (roll < 7) {
+                stack = new ItemStack(NavItems.ROT, 1 + random.nextInt(2));
+            } else if (roll < 9) {
+                stack = new ItemStack(Items.BREAD, 2 + random.nextInt(2));
             } else {
-                inv.setStack(slot, new ItemStack(Items.TORCH, 1 + random.nextInt(3))); // 1-3 факела
+                stack = new ItemStack(Items.TORCH, 1 + random.nextInt(3));
             }
+            inv.setStack(slot, stack);
+        }
+        if (random.nextInt(12) == 0) {
+            inv.setStack(random.nextInt(inv.size()), new ItemStack(NavBlocks.SPORE_IDOL.asItem(), 1));
         }
     }
 }

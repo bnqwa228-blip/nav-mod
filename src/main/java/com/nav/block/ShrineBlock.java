@@ -4,6 +4,8 @@ import com.nav.NavItems;
 import com.nav.NavState;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
@@ -29,12 +31,15 @@ public class ShrineBlock extends Block {
         if (stack.isOf(NavItems.SALT)) {
             if (!world.isClient) {
                 NavState.PlayerState pState = NavState.get((ServerPlayerEntity) player);
-                pState.paranoia = Math.max(0, pState.paranoia - 0.3f);
+                pState.paranoia = 0.0f;
+                pState.blessingTicks = NavState.BLESSING_TICKS;
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.REGENERATION, NavState.BLESSING_TICKS, 0));
                 if (!player.getAbilities().creativeMode) {
                     stack.decrement(1);
                 }
-                ((ServerWorld) world).spawnParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 20, 0.2, 0.2, 0.2, 0.1);
-                world.playSound(null, pos, SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.BLOCKS, 1.0f, 1.0f);
+                ((ServerWorld) world).spawnParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 25, 0.3, 0.4, 0.3, 0.05);
+                world.playSound(null, pos, SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE, SoundCategory.BLOCKS, 1.0f, 1.2f);
+                player.sendMessage(Text.translatable("message.nav.blessing"), true);
             }
             return ActionResult.SUCCESS;
         } else {

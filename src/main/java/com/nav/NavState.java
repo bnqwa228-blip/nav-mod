@@ -35,7 +35,12 @@ public class NavState {
     public static class PlayerState {
         public int bleed = 0;
         public float paranoia = 0.0f;
+        /** Тики благословения капища: духи не агрятся, паранойя не растёт. */
+        public int blessingTicks = 0;
     }
+
+    /** Длительность благословения капища: 2 минуты. */
+    public static final int BLESSING_TICKS = 2400;
 
     public static final Map<UUID, PlayerState> PLAYER_STATES = new HashMap<>();
 
@@ -131,6 +136,10 @@ public class NavState {
                     }
                     if (nearby) state.paranoia -= 0.05f;
 
+                    if (state.blessingTicks > 0) {
+                        state.blessingTicks -= 20;
+                        state.paranoia = Math.max(0, state.paranoia - 0.02f);
+                    }
                     state.paranoia = Math.max(0, Math.min(1, state.paranoia));
 
                     PacketByteBuf buf = PacketByteBufs.create();

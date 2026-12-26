@@ -8,6 +8,7 @@
   "block.nav.spore_idol": "Спорый идол",
   "block.nav.nav_mossy_stone": "Мшистый навий камень",
   "block.nav.nav_rotten_wood": "Гнилое дерево",
+  "entity.nav.nav_spirit": "Навий дух",
   "itemGroup.nav.nav_group": "Навь",
   "message.nav.too_rotten": "Слишком гнилое...",
   "message.nav.shrine_needs_salt": "Капище ждёт подношение...",
@@ -20,5 +21,6 @@
   "message.nav.kurgan_generated": "Курган создан здесь",
   "message.nav.kurgan_failed": "Курган не может быть создан здесь: нужна трава/земля под ногами и воздух",
   "message.nav.pohost_generated": "Погост создан здесь",
-  "message.nav.pohost_failed": "Погост не может быть создан здесь: нужна трава/земля под ногами и воздух"
+  "message.nav.pohost_failed": "Погост не может быть создан здесь: нужна трава/земля под ногами и воздух",
+  "message.nav.blessing": "Капище благословило тебя. Духи не тронут."
 }
