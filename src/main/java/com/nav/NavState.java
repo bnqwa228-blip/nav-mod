@@ -57,10 +57,13 @@ public class NavState {
                         entries.add(NavItems.SALT);
                         entries.add(NavItems.BANDAGE);
                         entries.add(NavItems.ROT);
+                        entries.add(NavEntities.NAV_SPIRIT_EGG);
                         entries.add(NavBlocks.NAV_TORCH);
                         entries.add(NavBlocks.SHRINE);
                         entries.add(NavBlocks.LIVING_SOIL);
                         entries.add(NavBlocks.SPORE_IDOL);
+                        entries.add(NavBlocks.NAV_MOSSY_STONE);
+                        entries.add(NavBlocks.NAV_ROTTEN_WOOD);
                     }).build());
 
     public static int rotStage(ItemStack stack, long time) {

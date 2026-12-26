@@ -57,6 +57,20 @@ public class NavSpiritEntity extends HostileEntity {
         return NavState.get((ServerPlayerEntity) player).blessingTicks <= 0;
     }
 
+    /**
+     * Благословённый игрок неприкасаем целиком: RevengeGoal и прочие цели
+     * ставят таргет через setTarget, поэтому режем здесь, а не только в
+     * предикате ActiveTargetGoal.
+     */
+    @Override
+    public void setTarget(@org.jetbrains.annotations.Nullable net.minecraft.entity.LivingEntity target) {
+        if (target instanceof PlayerEntity player
+                && NavState.get((ServerPlayerEntity) player).blessingTicks > 0) {
+            return;
+        }
+        super.setTarget(target);
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -77,7 +91,9 @@ public class NavSpiritEntity extends HostileEntity {
         if (hit && target instanceof PlayerEntity player && !this.getWorld().isClient) {
             NavState.PlayerState state = NavState.get((ServerPlayerEntity) player);
             state.paranoia = Math.min(1.0f, state.paranoia + BASE_PARANOIA_ON_HIT);
-            player.addStatusEffect(new StatusEffectInstance(StatusEffects.BLINDNESS, 60, 0));
+            // Сглаз: тьма (пульсация, как у вардена — видна сквозь мглу) + скованность.
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.DARKNESS, 80, 0));
+            player.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 0));
             this.getWorld().playSound(null, this.getBlockPos(), SoundEvents.ENTITY_VEX_HURT, SoundCategory.HOSTILE, 0.8f, 0.6f);
         }
         return hit;
