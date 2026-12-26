@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "nav:rot" },
+    { "item": "minecraft:dirt" }
+  ],
+  "result": {
+    "item": "nav:living_soil",
+    "count": 1
+  }
+}

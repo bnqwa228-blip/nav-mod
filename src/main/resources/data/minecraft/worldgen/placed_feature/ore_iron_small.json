@@ -1,0 +1,9 @@
+{
+  "feature": "minecraft:ore_iron_small",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 10000000
+    }
+  ]
+}

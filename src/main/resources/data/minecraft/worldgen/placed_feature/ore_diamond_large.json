@@ -1,0 +1,9 @@
+{
+  "feature": "minecraft:ore_diamond_large",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 10000000
+    }
+  ]
+}

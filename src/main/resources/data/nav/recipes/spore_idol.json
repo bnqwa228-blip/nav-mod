@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:red_mushroom" },
+    { "item": "minecraft:brown_mushroom" },
+    { "item": "minecraft:brown_mushroom" },
+    { "item": "minecraft:stone_bricks" }
+  ],
+  "result": {
+    "item": "nav:spore_idol",
+    "count": 1
+  }
+}

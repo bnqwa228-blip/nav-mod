@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:dirt" },
+    { "item": "minecraft:dirt" },
+    { "item": "minecraft:wheat" },
+    { "item": "minecraft:brown_mushroom" }
+  ],
+  "result": {
+    "item": "nav:living_soil",
+    "count": 2
+  }
+}

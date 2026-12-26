@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    " W "
+  ],
+  "key": {
+    "P": { "item": "minecraft:paper" },
+    "W": { "item": "minecraft:white_wool" }
+  },
+  "result": { "item": "nav:bandage", "count": 1 }
+}

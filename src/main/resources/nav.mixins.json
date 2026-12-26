@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.nav.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"ExampleMixin",
+		"CropPlantOnMixin",
+		"BoneMealNerfMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

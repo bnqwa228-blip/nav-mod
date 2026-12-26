@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "nav:block/shrine_top",
+    "side": "nav:block/shrine_side",
+    "bottom": "nav:block/shrine_bottom",
+    "particle": "nav:block/shrine_side"
+  }
+}

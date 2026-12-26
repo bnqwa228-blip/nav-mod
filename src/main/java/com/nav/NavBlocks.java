@@ -1,0 +1,36 @@
+package com.nav;
+
+import com.nav.block.LivingSoilBlock;
+import com.nav.block.NavTorchBlock;
+import com.nav.block.ShrineBlock;
+import com.nav.block.SporeIdolBlock;
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
+import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.Block;
+import net.minecraft.block.Blocks;
+import net.minecraft.item.BlockItem;
+import net.minecraft.registry.Registries;
+import net.minecraft.registry.Registry;
+
+public class NavBlocks {
+    public static final Block NAV_TORCH = register("nav_torch", 
+        new NavTorchBlock(FabricBlockSettings.copyOf(Blocks.TORCH)));
+    
+    public static final Block SHRINE = register("shrine", 
+        new ShrineBlock(FabricBlockSettings.copyOf(Blocks.STONE)));
+    
+    public static final Block LIVING_SOIL = register("living_soil", 
+        new LivingSoilBlock(FabricBlockSettings.copyOf(Blocks.FARMLAND)));
+    
+    public static final Block SPORE_IDOL = register("spore_idol", 
+        new SporeIdolBlock(FabricBlockSettings.copyOf(Blocks.STONE_BRICKS)));
+
+    private static Block register(String name, Block block) {
+        Registry.register(Registries.BLOCK, Nav.id(name), block);
+        Registry.register(Registries.ITEM, Nav.id(name), new BlockItem(block, new FabricItemSettings()));
+        return block;
+    }
+
+    public static void init() {
+    }
+}
