@@ -74,6 +74,15 @@ public class NavSpiritEntity extends HostileEntity {
     @Override
     public void tick() {
         super.tick();
+        if (!this.getWorld().isClient) {
+            // Сбрасываем уже взятую цель, если игрок благословлён после того,
+            // как дух успел заагриться (setTarget-гейт не трогает текущую цель).
+            net.minecraft.entity.LivingEntity current = this.getTarget();
+            if (current instanceof PlayerEntity player
+                    && NavState.get((ServerPlayerEntity) player).blessingTicks > 0) {
+                super.setTarget(null);
+            }
+        }
         if (!this.getWorld().isClient && this.getWorld().isDay()) {
             if (this.getWorld().isSkyVisible(this.getBlockPos())) {
                 ServerWorld sw = (ServerWorld) this.getWorld();
