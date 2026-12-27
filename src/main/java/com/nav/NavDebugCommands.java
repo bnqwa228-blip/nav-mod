@@ -30,8 +30,31 @@ public final class NavDebugCommands {
                     .then(CommandManager.literal("kurgan").executes(NavDebugCommands::executeKurgan))
                     .then(CommandManager.literal("pohost").executes(NavDebugCommands::executePohost))
                     .then(CommandManager.literal("ribs").executes(NavDebugCommands::executeRibs))
-                    .then(CommandManager.literal("spire").executes(NavDebugCommands::executeSpire)));
+                    .then(CommandManager.literal("spire").executes(NavDebugCommands::executeSpire))
+                    .then(CommandManager.literal("terrain")
+                            .executes(NavDebugCommands::executeTerrainStatus)
+                            .then(CommandManager.literal("on").executes(ctx -> executeTerrainSet(ctx, true)))
+                            .then(CommandManager.literal("off").executes(ctx -> executeTerrainSet(ctx, false)))));
         });
+    }
+
+    private static int executeTerrainStatus(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        source.sendFeedback(() -> Text.translatable("message.nav.terrain_status",
+                NavConfig.newTerrain() ? "on" : "off", NavConfig.file().toString()), false);
+        return 1;
+    }
+
+    private static int executeTerrainSet(CommandContext<ServerCommandSource> context, boolean value) {
+        ServerCommandSource source = context.getSource();
+        if (!isAllowed(source)) {
+            source.sendError(Text.translatable("message.nav.debug_no_permission"));
+            return 0;
+        }
+        NavConfig.setNewTerrain(value);
+        source.sendFeedback(() -> Text.translatable(value
+                ? "message.nav.terrain_enabled" : "message.nav.terrain_disabled"), false);
+        return 1;
     }
 
     private static int executeKurgan(CommandContext<ServerCommandSource> context) {

@@ -8,6 +8,7 @@ import com.nav.world.NavFeatures;
 import com.nav.world.NavGloom;
 import com.nav.world.NavOres;
 import com.nav.world.NavSpawns;
+import com.nav.world.NavTerrain;
 import net.minecraft.util.Identifier;
 
 import org.slf4j.Logger;
@@ -28,11 +29,13 @@ public class Nav implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Initializing Nav mod...");
+		NavConfig.load();
 		NavItems.init();
 		NavBlocks.init();
 		NavEntities.init();
 		NavState.init();
 		NavFeatures.init();
+		NavTerrain.init();
 		NavGloom.init();
 		NavOres.init();
 		NavSpawns.init();

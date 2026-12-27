@@ -5,7 +5,8 @@
 	"mixins": [
 		"ExampleMixin",
 		"CropPlantOnMixin",
-		"BoneMealNerfMixin"
+		"BoneMealNerfMixin",
+		"MultiNoiseBiomeSourceParameterListMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

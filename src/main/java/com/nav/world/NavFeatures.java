@@ -50,7 +50,7 @@ public final class NavFeatures {
             "snowy_plains", "snowy_taiga", "snowy_slopes", "snowy_beach"
     );
 
-    private static final java.util.function.Predicate<BiomeSelectionContext> TEMPERATE =
+    public static final java.util.function.Predicate<BiomeSelectionContext> TEMPERATE =
             BiomeSelectors.foundInOverworld().and(context ->
                     TEMPERATE_BIOMES.contains(context.getBiomeKey().getValue().getPath()));
 

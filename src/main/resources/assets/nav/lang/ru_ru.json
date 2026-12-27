@@ -30,5 +30,9 @@
   "message.nav.ribs_generated": "Рёбра Левиафана созданы здесь",
   "message.nav.ribs_failed": "Рёбра Левиафана не могут быть созданы здесь: нужно место на поверхности",
   "message.nav.spire_generated": "Корневой шпиль создан здесь",
-  "message.nav.spire_failed": "Корневой шпиль не может быть создан здесь: нужна трава/земля под ногами"
+  "message.nav.spire_failed": "Корневой шпиль не может быть создан здесь: нужна трава/земля под ногами",
+  "pack.nav.new_terrain": "Навь: новый рельеф (туманные низины)",
+  "message.nav.terrain_status": "nav.newTerrain = %s (%s). Применяется в новом мире; после смены — перезапуск.",
+  "message.nav.terrain_enabled": "nav.newTerrain включён: туманные низины и gloomy-биомы. Создай новый мир (датапак — после перезапуска).",
+  "message.nav.terrain_disabled": "nav.newTerrain выключен: ванильный рельеф и биомы. Создай новый мир (датапак — после перезапуска)."
 }
