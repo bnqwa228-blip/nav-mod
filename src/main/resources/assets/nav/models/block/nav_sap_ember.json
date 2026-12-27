@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "nav:block/nav_sap_ember",
+    "particle": "nav:block/nav_sap_ember"
+  }
+}

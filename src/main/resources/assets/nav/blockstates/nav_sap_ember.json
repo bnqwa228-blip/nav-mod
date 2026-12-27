@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "nav:block/nav_sap_ember"
+    }
+  }
+}

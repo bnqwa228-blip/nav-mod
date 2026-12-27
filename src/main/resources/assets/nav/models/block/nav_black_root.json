@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "nav:block/nav_black_root",
+    "particle": "nav:block/nav_black_root"
+  }
+}

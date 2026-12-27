@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "nav:block/nav_bone",
+    "particle": "nav:block/nav_bone"
+  }
+}
