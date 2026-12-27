@@ -28,7 +28,9 @@ public final class NavDebugCommands {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(CommandManager.literal("nav")
                     .then(CommandManager.literal("kurgan").executes(NavDebugCommands::executeKurgan))
-                    .then(CommandManager.literal("pohost").executes(NavDebugCommands::executePohost)));
+                    .then(CommandManager.literal("pohost").executes(NavDebugCommands::executePohost))
+                    .then(CommandManager.literal("ribs").executes(NavDebugCommands::executeRibs))
+                    .then(CommandManager.literal("spire").executes(NavDebugCommands::executeSpire)));
         });
     }
 
@@ -38,6 +40,14 @@ public final class NavDebugCommands {
 
     private static int executePohost(CommandContext<ServerCommandSource> context) {
         return execute(context.getSource(), NavFeatures.POHOST_FEATURE, "pohost");
+    }
+
+    private static int executeRibs(CommandContext<ServerCommandSource> context) {
+        return execute(context.getSource(), NavFeatures.LEVIATHAN_RIBS_FEATURE, "ribs");
+    }
+
+    private static int executeSpire(CommandContext<ServerCommandSource> context) {
+        return execute(context.getSource(), NavFeatures.ROOT_SPIRE_FEATURE, "spire");
     }
 
     private static int execute(ServerCommandSource source, Feature<DefaultFeatureConfig> feature, String name) {
