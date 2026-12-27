@@ -31,14 +31,16 @@ public class NavBlocks {
         new Block(FabricBlockSettings.copyOf(Blocks.SPRUCE_PLANKS)));
 
     // Лендмарки: кость Левиафана, белый камень, чёрные корни, янтарная жила (свет 7).
+    // Копируем настройки только с блоков без свойств состояния (у BONE_BLOCK и
+    // DARK_OAK_LOG есть axis — new Block(copyOf(...)) падает на инициализации default state).
     public static final Block NAV_BONE = register("nav_bone",
-        new Block(FabricBlockSettings.copyOf(Blocks.BONE_BLOCK)));
+        new Block(FabricBlockSettings.copyOf(Blocks.CALCITE).strength(1.5f)));
 
     public static final Block NAV_BONE_PALE = register("nav_bone_pale",
         new Block(FabricBlockSettings.copyOf(Blocks.CALCITE)));
 
     public static final Block NAV_BLACK_ROOT = register("nav_black_root",
-        new Block(FabricBlockSettings.copyOf(Blocks.DARK_OAK_LOG)));
+        new Block(FabricBlockSettings.copyOf(Blocks.SPRUCE_PLANKS).strength(1.2f)));
 
     public static final Block NAV_SAP_EMBER = register("nav_sap_ember",
         new Block(FabricBlockSettings.copyOf(Blocks.SHROOMLIGHT).luminance(7)));

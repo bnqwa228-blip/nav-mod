@@ -2,16 +2,10 @@ package com.nav.world;
 
 import com.nav.Nav;
 import com.nav.NavConfig;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
-import net.minecraft.world.gen.GenerationStep;
-import net.minecraft.world.gen.feature.PlacedFeature;
 
 /**
  * Тумблер nav.newTerrain (default on):
@@ -37,12 +31,7 @@ public final class NavTerrain {
                 ResourceManagerHelper.registerBuiltinResourcePack(Nav.id("new_terrain"), container,
                         Text.translatable("pack.nav.new_terrain"), activation));
 
-        if (NavConfig.newTerrain()) {
-            // Мох/грибы: ванильные грибные поляны в умеренных биомах (плотность базы сохраняется).
-            for (String id : new String[]{"brown_mushroom_normal", "red_mushroom_normal"}) {
-                BiomeModifications.addFeature(NavFeatures.TEMPERATE, GenerationStep.Feature.VEGETAL_DECORATION,
-                        RegistryKey.of(RegistryKeys.PLACED_FEATURE, new Identifier("minecraft", id)));
-            }
-        }
+        // Грибы/мох в gloom-биомах (swamp/dark_forest/taiga) уже есть в ванили;
+        // дублировать их через addFeature нельзя — ловит Feature order cycle.
     }
 }
